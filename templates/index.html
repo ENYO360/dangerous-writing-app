@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Most Dangerous Writing App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-timeout="{{ seconds }}">
+  <main>
+    <h1>The Most Dangerous Writing App</h1>
+    <p class="intro">Keep typing. If you stop for {{ seconds }} seconds, everything you wrote is erased.</p>
+
+    <div class="fuse" role="progressbar" aria-label="Time before your text is erased">
+      <div id="fill"></div>
+    </div>
+
+    <div class="status">
+      <span id="msg">Type anything to begin.</span>
+      <span id="time">{{ seconds }}.0s</span>
+    </div>
+
+    <textarea id="box" placeholder="Start writing..." autofocus aria-label="Writing area"></textarea>
+
+    <div class="status"><span id="words">0 words</span></div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

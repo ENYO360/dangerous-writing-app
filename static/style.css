@@ -1,0 +1,67 @@
+:root {
+  --paper: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6677;
+  --track: #d5dbe4;
+  --page-calm: #eef1f5;
+  --page-danger: #f6dcdc;
+  --calm: #26786e;
+  --danger: #c82828;
+  --danger-amount: 0; /* 0 = safe, 1 = about to be wiped (set by script.js) */
+}
+* { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--page-danger) calc(var(--danger-amount) * 100%), var(--page-calm));
+  display: flex;
+  justify-content: center;
+}
+main {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100vh;
+  padding: 28px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+h1 { font-size: 1.4rem; margin: 0; }
+.intro { margin: 0; color: var(--muted); line-height: 1.5; }
+.fuse { height: 10px; background: var(--track); border-radius: 5px; overflow: hidden; }
+.fuse > div {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: color-mix(in srgb, var(--danger) calc(var(--danger-amount) * 100%), var(--calm));
+}
+.status { display: flex; justify-content: space-between; color: var(--muted); font-size: .95rem; min-height: 1.4em; }
+#time {
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--danger) calc(var(--danger-amount) * 100%), var(--calm));
+}
+textarea {
+  flex: 1;
+  min-height: 320px;
+  width: 100%;
+  resize: none;
+  font: 1.15rem/1.65 Georgia, "Times New Roman", serif;
+  color: color-mix(in srgb, var(--danger) calc(var(--danger-amount) * var(--danger-amount) * 100%), var(--ink));
+  background: var(--paper);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 20px 22px;
+  outline: none;
+}
+textarea:focus-visible { border-color: var(--calm); }
+.lost { animation: shake .35s; }
+@keyframes shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .lost { animation: none; } }
