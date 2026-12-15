@@ -1,9 +1,3 @@
-"""
-The Most Dangerous Writing App - desktop edition (Day 90, 100 Days of Code)
-
-Start typing. If you stop for more than 5 seconds, everything you wrote is erased.
-Uses only the standard library (tkinter), so there is nothing to install.
-"""
 import time
 import tkinter as tk
 

@@ -1,13 +1,3 @@
-"""
-The Most Dangerous Writing App - Flask edition (Day 90, 100 Days of Code)
-
-Run:
-    pip install flask
-    python app.py
-Then open http://127.0.0.1:5000 in your browser.
-
-Optional: change the time limit with a query string, e.g. http://127.0.0.1:5000/?seconds=10
-"""
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
